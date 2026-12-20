@@ -33,13 +33,6 @@ export default {
     { key: 'debt', label: 'Debt offering' },
     { key: 'team', label: 'Team' },
   ],
-  cta: {
-    title: 'Get in touch',
-    text: 'Please contact us to discuss your financing needs.',
-    name: 'Jakob Dahlstedt',
-    role: 'Founding Partner',
-    button: 'Contact us',
-  },
   people: {
     jakob: { name: 'Jakob Dahlstedt', role: 'Founding Partner', short: 'Formerly Director, Rothschild &amp; Co', email: 'jakob@tealcapital.se', phone: '+46 70 899 57 01', tel: '+46708995701', linkedin: 'https://www.linkedin.com/in/jakob-dahlstedt-2152271',
       bio: ['Previously Director in Rothschild &amp; Co’s global Real Estate team, advising on debt and ratings across €20bn+ of debt transactions. Earlier roles in real estate capital markets at Barclays Capital and in M&amp;A at Credit Suisse.', 'Holds an MSc from the Stockholm School of Economics.'] },

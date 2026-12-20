@@ -243,29 +243,8 @@ function productList(t) {
 </ul>`;
 }
 
-function cta(t) {
-  const c = t.cta;
-  const j = t.people.jakob;
-  return `<section class="cta section" aria-labelledby="cta-title">
-  <div class="wrap cta__grid">
-    <div>
-      <h2 id="cta-title">${c.title}</h2>
-      <p class="cta__text">${c.text}</p>
-      <p class="cta__actions"><a class="btn btn--primary" href="${t.paths.contact}">${c.button}</a></p>
-    </div>
-    <div class="cta__person rule reveal-scene">
-      ${portrait('jakob', { alt: '', sizes: '104px' })}
-      <div>
-        <p class="cta__name">${c.name}</p>
-        <p class="cta__role">${c.role}</p>
-        <ul><li><a href="mailto:${j.email}">${j.email}</a></li><li><a href="tel:${j.tel}">${j.phone}</a></li></ul>
-      </div>
-    </div>
-  </div>
-</section>`;
-}
-
-// No "Contact us" button in page heroes: it is already in the header and the closing CTA (client, 26 Nov 2026)
+// No "Contact us" button in page heroes: it is already in the header (client, 26 Nov 2026).
+// No closing "Get in touch" section either: the footer has the contact details on every page (client, 20 Dec 2026).
 function pageHero(t, { h1, lead, image, alt, focal = '50% 50%', action = null }) {
   return `<section class="page-hero">
   <div class="page-hero__text"><div class="rule enter-group">
@@ -326,8 +305,7 @@ ${facts(t)}
     <ul class="partners stagger">${partner(t, 'jakob', { reveal: true })}${partner(t, 'anders', { reveal: true })}</ul>
     <p class="people__more"><a class="link-strong" href="${t.paths.team}#advisors-title">${p.team.link}</a></p>
   </div>
-</section>
-${cta(t)}`;
+</section>`;
   },
 
   debt(t) {
@@ -363,8 +341,7 @@ ${cta(t)}`;
       ${productList(t)}
     </div>
   </div>
-</section>
-${cta(t)}`;
+</section>`;
   },
 
   team(t) {
@@ -385,8 +362,7 @@ ${cta(t)}`;
     <div class="section-head"><h2 id="advisors-title">${p.advisors}</h2></div>
     <ul class="advisors stagger">${advisor('lennart')}${advisor('per')}${advisor('peder')}</ul>
   </div>
-</section>
-${cta(t)}`;
+</section>`;
   },
 
   contact(t) {
