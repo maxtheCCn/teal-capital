@@ -1,0 +1,300 @@
+{
+  "fasad": {
+    "original": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "w": 480,
+        "h": 320,
+        "webp": "fasad-480.webp",
+        "avif": "fasad-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 512,
+        "webp": "fasad-768.webp",
+        "avif": "fasad-768.avif"
+      },
+      {
+        "w": 1120,
+        "h": 747,
+        "webp": "fasad-1120.webp",
+        "avif": "fasad-1120.avif"
+      },
+      {
+        "w": 1280,
+        "h": 853,
+        "webp": "fasad-1280.webp",
+        "avif": "fasad-1280.avif"
+      },
+      {
+        "w": 1536,
+        "h": 1024,
+        "webp": "fasad-1536.webp",
+        "avif": "fasad-1536.avif"
+      }
+    ]
+  },
+  "hav": {
+    "original": [
+      3870,
+      2901
+    ],
+    "files": [
+      {
+        "w": 480,
+        "h": 360,
+        "webp": "hav-480.webp",
+        "avif": "hav-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 576,
+        "webp": "hav-768.webp",
+        "avif": "hav-768.avif"
+      },
+      {
+        "w": 1120,
+        "h": 840,
+        "webp": "hav-1120.webp",
+        "avif": "hav-1120.avif"
+      },
+      {
+        "w": 1280,
+        "h": 960,
+        "webp": "hav-1280.webp",
+        "avif": "hav-1280.avif"
+      },
+      {
+        "w": 1536,
+        "h": 1151,
+        "webp": "hav-1536.webp",
+        "avif": "hav-1536.avif"
+      },
+      {
+        "w": 1920,
+        "h": 1439,
+        "webp": "hav-1920.webp",
+        "avif": "hav-1920.avif"
+      }
+    ]
+  },
+  "horisont": {
+    "original": [
+      2991,
+      1611
+    ],
+    "files": [
+      {
+        "w": 480,
+        "h": 259,
+        "webp": "horisont-480.webp",
+        "avif": "horisont-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 414,
+        "webp": "horisont-768.webp",
+        "avif": "horisont-768.avif"
+      },
+      {
+        "w": 1120,
+        "h": 603,
+        "webp": "horisont-1120.webp",
+        "avif": "horisont-1120.avif"
+      },
+      {
+        "w": 1280,
+        "h": 689,
+        "webp": "horisont-1280.webp",
+        "avif": "horisont-1280.avif"
+      },
+      {
+        "w": 1536,
+        "h": 827,
+        "webp": "horisont-1536.webp",
+        "avif": "horisont-1536.avif"
+      },
+      {
+        "w": 1920,
+        "h": 1034,
+        "webp": "horisont-1920.webp",
+        "avif": "horisont-1920.avif"
+      }
+    ]
+  },
+  "karriar": {
+    "original": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "w": 480,
+        "h": 320,
+        "webp": "karriar-480.webp",
+        "avif": "karriar-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 512,
+        "webp": "karriar-768.webp",
+        "avif": "karriar-768.avif"
+      },
+      {
+        "w": 1120,
+        "h": 747,
+        "webp": "karriar-1120.webp",
+        "avif": "karriar-1120.avif"
+      },
+      {
+        "w": 1280,
+        "h": 853,
+        "webp": "karriar-1280.webp",
+        "avif": "karriar-1280.avif"
+      },
+      {
+        "w": 1536,
+        "h": 1024,
+        "webp": "karriar-1536.webp",
+        "avif": "karriar-1536.avif"
+      }
+    ]
+  },
+  "lokalt": {
+    "original": [
+      1122,
+      1402
+    ],
+    "files": [
+      {
+        "w": 480,
+        "h": 600,
+        "webp": "lokalt-480.webp",
+        "avif": "lokalt-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 960,
+        "webp": "lokalt-768.webp",
+        "avif": "lokalt-768.avif"
+      },
+      {
+        "w": 1120,
+        "h": 1400,
+        "webp": "lokalt-1120.webp",
+        "avif": "lokalt-1120.avif"
+      }
+    ]
+  },
+  "norden": {
+    "original": [
+      1536,
+      1024
+    ],
+    "files": [
+      {
+        "w": 480,
+        "h": 320,
+        "webp": "norden-480.webp",
+        "avif": "norden-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 512,
+        "webp": "norden-768.webp",
+        "avif": "norden-768.avif"
+      },
+      {
+        "w": 1120,
+        "h": 747,
+        "webp": "norden-1120.webp",
+        "avif": "norden-1120.avif"
+      },
+      {
+        "w": 1280,
+        "h": 853,
+        "webp": "norden-1280.webp",
+        "avif": "norden-1280.avif"
+      },
+      {
+        "w": 1536,
+        "h": 1024,
+        "webp": "norden-1536.webp",
+        "avif": "norden-1536.avif"
+      }
+    ]
+  },
+  "projekt": {
+    "original": [
+      1122,
+      1402
+    ],
+    "files": [
+      {
+        "w": 480,
+        "h": 600,
+        "webp": "projekt-480.webp",
+        "avif": "projekt-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 960,
+        "webp": "projekt-768.webp",
+        "avif": "projekt-768.avif"
+      },
+      {
+        "w": 1120,
+        "h": 1400,
+        "webp": "projekt-1120.webp",
+        "avif": "projekt-1120.avif"
+      }
+    ]
+  },
+  "sno": {
+    "original": [
+      3000,
+      1688
+    ],
+    "files": [
+      {
+        "w": 480,
+        "h": 270,
+        "webp": "sno-480.webp",
+        "avif": "sno-480.avif"
+      },
+      {
+        "w": 768,
+        "h": 432,
+        "webp": "sno-768.webp",
+        "avif": "sno-768.avif"
+      },
+      {
+        "w": 1120,
+        "h": 630,
+        "webp": "sno-1120.webp",
+        "avif": "sno-1120.avif"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "webp": "sno-1280.webp",
+        "avif": "sno-1280.avif"
+      },
+      {
+        "w": 1536,
+        "h": 864,
+        "webp": "sno-1536.webp",
+        "avif": "sno-1536.avif"
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "webp": "sno-1920.webp",
+        "avif": "sno-1920.avif"
+      }
+    ]
+  }
+}

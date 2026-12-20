@@ -1,0 +1,267 @@
+/* =====================================================================
+   MJ Webdesign · motion.css
+   House motion tokens + ready classes. Values documented in MJSKill/motion/.
+   Tune values in motion-lab/ and copy the chosen numbers back here.
+   Slow-motion debugging: document.documentElement.style.setProperty('--motion-scale', 4)
+   ===================================================================== */
+
+:root {
+  --motion-scale: 1;
+
+  /* Easing (one family) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* enter AND exit */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* on-screen moves/morphs */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);    /* edge sheets */
+  --ease-float: cubic-bezier(0.165, 0.84, 0.44, 1); /* small floating drawers */
+
+  /* Springs as CSS linear() (Apple damping/response). No-bounce default; bounce only for drag release/success. */
+  --spring-settle: linear(0 0%, 0.0574 4.2%, 0.1799 8.3%, 0.3202 12.5%, 0.4544 16.7%, 0.5722 20.8%, 0.6703 25%, 0.7494 29.2%, 0.8116 33.3%, 0.8596 37.5%, 0.8961 41.7%, 0.9237 45.8%, 0.9442 50%, 0.9594 54.2%, 0.9706 58.3%, 0.9788 62.5%, 0.9847 66.7%, 0.989 70.8%, 0.9921 75%, 0.9944 79.2%, 0.996 83.3%, 0.9972 87.5%, 0.998 91.7%, 0.9986 95.8%, 1 100%);
+  --spring-settle-dur: calc(587ms * var(--motion-scale));
+  --spring-snappy: linear(0 0%, 0.0785 5%, 0.2354 10%, 0.402 15%, 0.5499 20%, 0.67 25%, 0.7628 30%, 0.8321 35%, 0.8825 40%, 0.9186 45%, 0.9441 50%, 0.9618 55%, 0.9741 60%, 0.9825 65%, 0.9882 70%, 0.9921 75%, 0.9947 80%, 0.9965 85%, 0.9977 90%, 0.9985 95%, 1 100%);
+  --spring-snappy-dur: calc(440ms * var(--motion-scale));
+  --spring-bounce: linear(0 0%, 0.0304 3.1%, 0.1053 6.3%, 0.2051 9.4%, 0.3156 12.5%, 0.4268 15.6%, 0.5321 18.8%, 0.6276 21.9%, 0.7113 25%, 0.7825 28.1%, 0.8415 31.3%, 0.8891 34.4%, 0.9265 37.5%, 0.9552 40.6%, 0.9766 43.8%, 0.9919 46.9%, 1.0024 50%, 1.0091 53.1%, 1.013 56.3%, 1.0148 59.4%, 1.0151 62.5%, 1.0145 65.6%, 1.0133 68.8%, 1.0117 71.9%, 1.01 75%, 1.0083 78.1%, 1.0068 81.3%, 1.0054 84.4%, 1.0041 87.5%, 1.0031 90.6%, 1.0022 93.8%, 1.0016 96.9%, 1 100%);
+  --spring-bounce-dur: calc(539ms * var(--motion-scale));
+
+  /* Durations (enter / exit = 80%) */
+  --dur-press: calc(100ms * var(--motion-scale));
+  --dur-release: calc(160ms * var(--motion-scale));
+  --dur-hover: calc(150ms * var(--motion-scale));
+  --dur-tooltip: calc(125ms * var(--motion-scale));
+  --dur-tooltip-exit: calc(100ms * var(--motion-scale));
+  --dur-icon: calc(160ms * var(--motion-scale));
+  --dur-menu: calc(180ms * var(--motion-scale));
+  --dur-menu-exit: calc(140ms * var(--motion-scale));
+  --dur-modal: calc(250ms * var(--motion-scale));
+  --dur-modal-exit: calc(200ms * var(--motion-scale));
+  --dur-sheet: calc(450ms * var(--motion-scale));
+  --dur-sheet-exit: calc(360ms * var(--motion-scale));
+  --dur-toast: calc(300ms * var(--motion-scale));
+  --dur-toast-exit: calc(240ms * var(--motion-scale));
+  --dur-accordion: calc(200ms * var(--motion-scale));
+  --dur-accordion-exit: calc(160ms * var(--motion-scale));
+  --dur-move: calc(250ms * var(--motion-scale));
+  --dur-page: calc(300ms * var(--motion-scale));
+  --dur-page-exit: calc(240ms * var(--motion-scale));
+  --dur-reveal: calc(600ms * var(--motion-scale));
+  --dur-hero: calc(650ms * var(--motion-scale));
+  --dur-pulse: calc(240ms * var(--motion-scale));
+
+  /* Distances */
+  --rise-sm: 6px;
+  --rise: 10px;
+  --rise-lg: 16px;
+}
+
+/* ---------- Interpolate to auto (accordions) ---------- */
+:root { interpolate-size: allow-keywords; }
+
+/* ---------- Press (rule 4) ---------- */
+.press, .btn, button:not([disabled]) {
+  transition: transform var(--dur-release) var(--ease-out), background-color var(--dur-hover) ease, color var(--dur-hover) ease, border-color var(--dur-hover) ease;
+}
+.press:active, .btn:active, button:not([disabled]):active { transform: scale(0.97); transition-duration: var(--dur-press); }
+
+/* ---------- Hover: the child carries the motion (gated) ---------- */
+.hover-media { overflow: clip; }
+.hover-media img { transition: transform calc(500ms * var(--motion-scale)) var(--ease-out); }
+.hover-nudge { transition: transform calc(200ms * var(--motion-scale)) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .hover-card:hover .hover-media img { transform: scale(1.03); }
+  .hover-card:hover .hover-nudge { transform: translateX(3px); }
+}
+
+/* ---------- Nav underline: in from left, out to right ---------- */
+.u-line { position: relative; }
+.u-line::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform calc(250ms * var(--motion-scale)) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .u-line:hover::after { transform: scaleX(1); transform-origin: left; } }
+.u-line[aria-current="page"]::after, .u-line:focus-visible::after { transform: scaleX(1); }
+
+/* ---------- Popover / dropdown from the trigger (rules 2, 10, 11, 12, 15) ---------- */
+.pop {
+  transform-origin: var(--origin, top left);
+  opacity: 0; transform: scale(0.95);
+  transition: opacity var(--dur-menu-exit) var(--ease-out), transform var(--dur-menu-exit) var(--ease-out),
+              overlay var(--dur-menu-exit) allow-discrete, display var(--dur-menu-exit) allow-discrete;
+}
+.pop:popover-open, .pop.is-open { opacity: 1; transform: none; transition-duration: var(--dur-menu); }
+@starting-style { .pop:popover-open, .pop.is-open { opacity: 0; transform: scale(0.95); } }
+
+/* ---------- Tooltip ---------- */
+.tip {
+  transform-origin: var(--origin, bottom center); opacity: 0; transform: scale(0.97); pointer-events: none;
+  transition: opacity var(--dur-tooltip-exit) var(--ease-out), transform var(--dur-tooltip-exit) var(--ease-out);
+}
+.tip.is-open { opacity: 1; transform: none; transition-duration: var(--dur-tooltip); }
+.tip[data-instant] { transition-duration: 0ms; }
+
+/* ---------- Modal dialog (centred) ---------- */
+dialog.modal {
+  opacity: 0; transform: scale(0.96); transform-origin: center;
+  transition: opacity var(--dur-modal-exit) var(--ease-out), transform var(--dur-modal-exit) var(--ease-out),
+              overlay var(--dur-modal-exit) allow-discrete, display var(--dur-modal-exit) allow-discrete;
+}
+dialog.modal[open] { opacity: 1; transform: none; transition-duration: var(--dur-modal); }
+@starting-style { dialog.modal[open] { opacity: 0; transform: scale(0.96); } }
+dialog.modal::backdrop, dialog.drawer::backdrop {
+  background: var(--scrim, rgb(12 12 12 / 0.45)); opacity: 0;
+  transition: opacity var(--dur-modal-exit) var(--ease-out), overlay var(--dur-modal-exit) allow-discrete, display var(--dur-modal-exit) allow-discrete;
+}
+dialog.modal[open]::backdrop, dialog.drawer[open]::backdrop { opacity: 1; transition-duration: var(--dur-modal); }
+@starting-style { dialog.modal[open]::backdrop, dialog.drawer[open]::backdrop { opacity: 0; } }
+html.has-modal { overflow: hidden; scrollbar-gutter: stable; } /* TEAL: a class, not html:has() – :has() on <html> forced a whole-document style recalc on every DOM change */
+
+/* ---------- Drawer / mobile menu sheet ---------- */
+dialog.drawer {
+  margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(420px, 100vw); max-width: none;
+  transform: var(--drawer-hide, translateX(100%));
+  transition: transform var(--dur-sheet-exit) var(--ease-drawer), overlay var(--dur-sheet-exit) allow-discrete, display var(--dur-sheet-exit) allow-discrete;
+}
+dialog.drawer.from-left { margin: 0 auto 0 0; --drawer-hide: translateX(-100%); }
+dialog.drawer.from-bottom { margin: auto 0 0; width: 100vw; max-width: none; height: auto; max-height: 90dvh; --drawer-hide: translateY(100%); }
+dialog.drawer[open] { transform: none; transition-duration: var(--dur-sheet); }
+@starting-style { dialog.drawer[open] { transform: var(--drawer-hide, translateX(100%)); } }
+
+/* ---------- Burger -> X morph ---------- */
+.burger { display: inline-grid; place-items: center; width: 44px; height: 44px; }
+.burger span { grid-area: 1 / 1; display: block; width: 22px; height: 2px; background: currentColor; border-radius: 1px;
+  transition: transform calc(200ms * var(--motion-scale)) var(--ease-in-out), opacity calc(120ms * var(--motion-scale)) ease; }
+.burger span:nth-child(1) { transform: translateY(-6px); }
+.burger span:nth-child(3) { transform: translateY(6px); }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: rotate(-45deg); }
+
+/* ---------- Accordion / FAQ ---------- */
+details.acc::details-content {
+  block-size: 0; overflow: clip; opacity: 0;
+  transition: block-size var(--dur-accordion-exit) var(--ease-out), opacity var(--dur-accordion-exit) var(--ease-out), content-visibility var(--dur-accordion-exit) allow-discrete;
+}
+details.acc[open]::details-content { block-size: auto; opacity: 1; transition-duration: var(--dur-accordion); }
+details.acc > summary { cursor: pointer; list-style: none; }
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc .chev { transition: transform var(--dur-accordion) var(--ease-in-out); }
+details.acc[open] .chev { transform: rotate(180deg); }
+
+/* ---------- Icon crossfade (rule 18) ---------- */
+.swap { display: inline-grid; }
+.swap > * { grid-area: 1 / 1; transition: opacity var(--dur-icon) ease, transform var(--dur-icon) var(--ease-out), filter var(--dur-icon) ease; }
+.swap > [data-off], .swap[data-state="b"] > [data-a], .swap:not([data-state="b"]) > [data-b] { opacity: 0; transform: scale(0.8); filter: blur(2px); }
+
+/* ---------- Button loading/success (label + spinner share one cell) ---------- */
+.btn-state { display: inline-grid; }
+.btn-state > * { grid-area: 1 / 1; transition: opacity var(--dur-icon) ease, filter var(--dur-icon) ease; }
+.btn-state > .btn__spinner, .btn-state > .btn__done { opacity: 0; filter: blur(2px); }
+.is-loading .btn-state > .btn__label, .is-done .btn-state > .btn__label { opacity: 0; filter: blur(2px); }
+.is-loading .btn-state > .btn__spinner, .is-done .btn-state > .btn__done { opacity: 1; filter: none; }
+.btn__spinner { width: 1em; height: 1em; place-self: center; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 600ms linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* ---------- Success pulse (rule 8) and error shake ---------- */
+@keyframes confirm { 40% { transform: scale(1.04); } }
+.pulse-once { animation: confirm var(--dur-pulse) var(--ease-out) 1; }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.shake-once { animation: shake calc(240ms * var(--motion-scale)) var(--ease-in-out) 1; }
+
+/* ---------- Toast ---------- */
+.toast { transition: opacity var(--dur-toast-exit) var(--ease-out), transform var(--dur-toast-exit) var(--ease-out); }
+.toast.is-in { transition-duration: var(--dur-toast); }
+@starting-style { .toast.is-in { opacity: 0; transform: translateY(100%); } }
+.toast.is-out { opacity: 0; transform: translateY(100%); }
+
+/* ---------- Hero entrance (once per visit, CSS only) ---------- */
+.enter-group > * { animation: mj-enter var(--dur-hero) var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes mj-enter { from { opacity: 0; transform: translateY(var(--rise, 10px)); } }
+.enter-fade { animation: mj-fade var(--dur-hero) var(--ease-out) both; animation-delay: var(--d, 0ms); }
+@keyframes mj-fade { from { opacity: 0; } }
+.enter-settle { animation: mj-settle calc(1100ms * var(--motion-scale)) var(--ease-out) both; }
+@keyframes mj-settle { from { transform: scale(1.025); } }
+html.no-intro .enter-group > *, html.no-intro .enter-fade, html.no-intro .enter-settle { animation: none; }
+
+/* ---------- Reveal once (IntersectionObserver adds .is-in; content visible without JS) ---------- */
+.reveal { transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); transition-delay: var(--d, 0ms); }
+html.js .reveal:not(.is-in) { opacity: 0; transform: translateY(var(--rise-lg)); }
+.reveal-clip { transition: clip-path calc(700ms * var(--motion-scale)) var(--ease-in-out); }
+html.js .reveal-clip:not(.is-in) { clip-path: inset(0 0 100% 0); }
+
+/* ---------- Stagger helpers (non-uniform, capped ~140ms) ---------- */
+.stagger > * { transition-delay: var(--d, 0ms); }
+.stagger > :nth-child(2) { --d: 40ms; } .stagger > :nth-child(3) { --d: 70ms; } .stagger > :nth-child(4) { --d: 95ms; }
+.stagger > :nth-child(5) { --d: 115ms; } .stagger > :nth-child(6) { --d: 130ms; } .stagger > :nth-child(n+7) { --d: 140ms; }
+
+/* ---------- Tab indicator (FLIP via motion.js) ---------- */
+.tab-ind { position: absolute; left: 0; bottom: 0; height: 2px; width: 1px; background: currentColor; transform-origin: left;
+  transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); transition: transform var(--dur-move) var(--ease-in-out); }
+
+/* ---------- Marquee (pause control required) ---------- */
+.marquee { overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; gap: var(--marquee-gap, 3rem); width: max-content; animation: marquee var(--marquee-dur, 40s) linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee:hover .marquee__track, .marquee:focus-within .marquee__track, .marquee.is-paused .marquee__track, .marquee.is-offscreen .marquee__track { animation-play-state: paused; }
+
+/* ---------- Header auto-hide + solid after hero ---------- */
+.site-header { transition: transform calc(250ms * var(--motion-scale)) var(--ease-out); }
+.site-header.is-hidden { transform: translateY(-100%); transition-duration: calc(200ms * var(--motion-scale)); }
+@supports (animation-timeline: scroll()) {
+  .site-header.solidify { animation: header-solid linear both; animation-timeline: scroll(); animation-range: 0 var(--solid-at, 120px); }
+  @keyframes header-solid { from { background-color: transparent; box-shadow: none; } to { background-color: var(--paper); box-shadow: 0 1px 0 var(--line); } }
+}
+
+/* ---------- Reading progress (scroll-driven) ---------- */
+@supports (animation-timeline: scroll()) {
+  .progress { position: fixed; inset: 0 0 auto; height: 2px; background: var(--accent); transform-origin: left; animation: grow linear both; animation-timeline: scroll(root); z-index: 100; }
+  @keyframes grow { from { transform: scaleX(0); } }
+}
+
+/* ---------- Cross-document page transitions ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out var(--dur-page-exit) var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-in var(--dur-page) var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+.site-header { view-transition-name: site-header; }
+
+/* ---------- Hold to confirm ---------- */
+.hold { position: relative; overflow: clip; }
+.hold::before { content: ""; position: absolute; inset: 0; background: var(--hold-fill, rgb(0 0 0 / 0.12)); clip-path: inset(0 100% 0 0); transition: clip-path calc(200ms * var(--motion-scale)) var(--ease-out); pointer-events: none; }
+.hold:active::before, .hold.is-holding::before { clip-path: inset(0); transition: clip-path var(--hold-dur, 1.6s) linear; }
+
+/* ---------- Comparison slider ---------- */
+.compare { position: relative; overflow: clip; touch-action: pan-y; }
+.compare__top { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+.compare__handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 44px; translate: -50% 0; cursor: ew-resize; }
+
+/* ---------- Smooth scroll only when allowed ---------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* =====================================================================
+   Reduced motion: fewer and gentler, not zero. Keep opacity, drop movement,
+   collapse choreography, stop loops.
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .press:active, .btn:active, button:active { transform: none; }
+  .hover-card:hover .hover-media img, .hover-card:hover .hover-nudge { transform: none; }
+  .pop, .pop:popover-open, .pop.is-open, .tip, .tip.is-open, dialog.modal, dialog.modal[open] { transform: none; }
+  @starting-style { .pop:popover-open, .pop.is-open, dialog.modal[open] { transform: none; } }
+  dialog.drawer, dialog.drawer[open] { transform: none; transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+  dialog.drawer:not([open]) { opacity: 0; }
+  @starting-style { dialog.drawer[open] { transform: none; opacity: 0; } }
+  details.acc::details-content { transition: opacity 150ms ease, content-visibility 150ms allow-discrete; }
+  .enter-group > *, .enter-fade { animation-name: mj-fade; animation-delay: 0ms; }
+  .enter-settle { animation: none; }
+  html.js .reveal:not(.is-in) { transform: none; }
+  .reveal { transition-delay: 0ms; }
+  html.js .reveal-clip:not(.is-in) { clip-path: none; opacity: 0; }
+  .reveal-clip { transition: opacity 300ms ease; }
+  .stagger > * { --d: 0ms; }
+  .pulse-once, .shake-once { animation: none; }
+  .marquee__track { animation: none; flex-wrap: wrap; width: auto; }
+  .marquee { mask-image: none; }
+  .btn__spinner { animation-duration: 1.5s; }
+  .site-header.is-hidden { transform: none; }
+  .toast.is-in, .toast.is-out { transform: none; }
+  @starting-style { .toast.is-in { transform: none; } }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

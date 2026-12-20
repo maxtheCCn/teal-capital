@@ -1,0 +1,16 @@
+# Byggd sajt (byggs av GitHub Actions)
+site/
+*.zip
+
+# Interna filer: anteckningar, kundens exportfiler, säkerhetskopior, skärmbilder, varumärkesprofil
+_notes/
+_src/
+_qa/
+brand/
+
+# Lokala inställningar
+.claude/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,57 @@
+/* brand.css – TEAL Capital · genererad från brand/brand.json (21 november 2026). Ändra i brand.json och kör om. */
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+
+:root {
+  --brand-name: "TEAL Capital";
+  --brand-mood: "öppen, klar, nordisk";
+  --motion-tier: 1;
+  --paper: #FFFFFF;   /* Vit – Bakgrund */
+  --accent: #3D758B;   /* Teal – Profilfärg, knappar */
+  --surface: #C0CBDE;   /* Havsdis – Ytor, nyckeltal */
+  --ink: #31302C;   /* Grafit – Text */
+  --muted: #64625C;   /* Grafit 70 – Sekundär text (härledd) */
+  --line: #D9E0EB;   /* Hårlinje – Avdelare (härledd) */
+  --accent-ink: #FFFFFF;   /* Text på teal – Text på accent */
+  --accent-soft: color-mix(in oklch, var(--accent) 18%, var(--paper));
+  --focus: var(--accent);
+  --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Schibsted Grotesk", system-ui, sans-serif;
+  --weight-display: 500;
+  --tracking-display: -0.035em;
+  --weight-body: 400;
+  --weight-strong: 600;
+  --leading-display: 1.05;
+  --leading-body: 1.6;
+  --scrim: rgb(12 12 12 / 0.45);
+  --ok: #2f6b3a;
+  --warn: #8a5a00;
+  --error: #a3262b;
+  --r-1: 0px;
+  --r-2: 0px;
+  --r-3: 0px;
+  /* Fluid type scale (min at 360px, max at 1440px) */
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1:  clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2:  clamp(1.45rem, 1.25rem + 0.9vw, 1.95rem);
+  --step-3:  clamp(1.8rem, 1.4rem + 1.8vw, 2.75rem);
+  --step-4:  clamp(2.2rem, 1.6rem + 2.9vw, 3.75rem);
+  --step-5:  clamp(2.6rem, 1.7rem + 4.4vw, 5rem);
+
+  /* Space (4px base) */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+  --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem; --space-10: 8rem;
+  --section: clamp(4rem, 3rem + 5vw, 8rem);
+  --gutter: clamp(1rem, 0.5rem + 3vw, 3rem);
+  --wrap: min(1240px, 100% - 2 * var(--gutter));
+  --measure: 65ch;
+
+  /* Shape (max 3 radii) and elevation */
+   --r-pill: 999px;
+  --shadow-1: 0 1px 2px color-mix(in oklch, var(--ink) 8%, transparent), 0 2px 8px color-mix(in oklch, var(--ink) 6%, transparent);
+  --shadow-2: 0 2px 4px color-mix(in oklch, var(--ink) 8%, transparent), 0 12px 32px color-mix(in oklch, var(--ink) 10%, transparent);
+
+  --header-h: 68px;
+  color-scheme: light;
+}
